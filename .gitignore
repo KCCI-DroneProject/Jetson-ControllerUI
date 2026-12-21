@@ -1,0 +1,14 @@
+build/
+build-*/
+CMakeLists.txt.user*
+*.qmlproject.user*
+.qtcreator/
+.qmlls.ini
+.qmlls.build.ini
+*.qtds
+.vscode/
+.cache/
+compile_commands.json
+CMakeUserPresets.json
+.DS_Store
+Thumbs.db
