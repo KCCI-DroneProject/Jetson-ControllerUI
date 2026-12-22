@@ -17,7 +17,7 @@ Qt 6.8 이상이 필요합니다. Windows는 `windows`, Jetson은 `linux` 프리
 cd K-Drone
 cmake --preset windows
 cmake --build --preset windows
-cmake --install build
+cmake --install ../build/windows
 ```
 
-`cmake --install`은 Qt 라이브러리와 QML 모듈을 `build/dist`에 모읍니다. 이 폴더만 복사하면 Qt가 없는 PC에서도 실행됩니다.
+`cmake --install`은 Qt 라이브러리와 QML 모듈을 `build/windows/dist`에 모읍니다. 이 폴더만 복사하면 Qt가 없는 PC에서도 실행됩니다.
