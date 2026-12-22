@@ -61,8 +61,20 @@ target_link_libraries(ControllerUIApp PRIVATE
 
 target_compile_options(ControllerUIApp PRIVATE -Wall -Wextra -Wpedantic)
 
-include(GNUInstallDirs)
-install(TARGETS ControllerUIApp
-    BUNDLE DESTINATION .
-    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+# 배포: cmake --install <빌드 폴더>  (결과는 <빌드 폴더>/dist)
+# 실행 파일 옆에 Qt 라이브러리, 플러그인, QML 모듈을 모아 Qt가 없는 PC에서도 실행되게 한다.
+if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
+    set(CMAKE_INSTALL_PREFIX ${CMAKE_BINARY_DIR}/dist CACHE PATH "Install folder" FORCE)
+endif()
+install(TARGETS ControllerUIApp RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+# 쓰지 않는 플러그인은 뺀다. 특히 가상 키보드와 Lottie는 GPL 전용이라 함께 배포하면 안 된다.
+qt_generate_deploy_qml_app_script(
+    TARGET ControllerUIApp
+    OUTPUT_SCRIPT deploy_script
+    NO_TRANSLATIONS
+    DEPLOY_TOOL_OPTIONS
+        --no-opengl-sw
+        --skip-plugin-types qmltooling
+        --exclude-plugins qtvirtualkeyboardplugin,qlottievectorimage,qpdf
 )
+install(SCRIPT ${deploy_script})

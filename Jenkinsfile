@@ -12,8 +12,10 @@ kdronePipeline(
     release: '''
         cmake -S K-Drone -B build/Release -G Ninja -DCMAKE_BUILD_TYPE=Release
         cmake --build build/Release
+        cmake --install build/Release
     ''',
-    artifacts: 'build/*/ControllerUI',
+    // Release는 Qt 라이브러리까지 모은 배포 폴더를 보관한다.
+    artifacts: 'build/Debug/ControllerUI, build/Release/dist/**',
     // moc, qmlcachegen 등 Qt가 생성한 코드의 경고는 뺀다.
     warningExcludes: ['.*/build/.*']
 )
