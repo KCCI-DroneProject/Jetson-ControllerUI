@@ -13,7 +13,7 @@
 | `K-Drone/CMakeLists.txt`, `K-Drone/cmake/` | 빌드 정의 | 자유 |
 | `Design/` | Qt Design Studio 프로젝트. QML, 이미지, 폰트만 둔다 | 디자인 요청이 있을 때만 |
 
-- C++ 파일을 추가하면 `K-Drone/CMakeLists.txt`의 `qt_add_executable`에, `K-Drone/qml/` 파일은 `QML_FILES`에 등록한다.
+- `K-Drone/src/`의 `.h`, `.cpp`와 `K-Drone/qml/`의 `.qml`은 자동으로 빌드에 포함된다. 파일을 추가할 때 CMake를 수정하지 않는다. C++ 하위 폴더의 헤더는 `#include "Net/KLinkMonitor.h"`처럼 `src/` 기준 경로로 include한다. QML은 하위 폴더에 두어도 같은 모듈로 취급되므로 파일 이름이 겹치지 않게 한다.
 - `Design/ControllerUI/`, `Design/ControllerUIContent/`의 파일은 자동으로 빌드에 포함된다. 폴더 이름은 QML 모듈 이름이므로 바꾸지 않는다.
 - `Design/ControllerUI.qmlproject`의 `enableCMakeGeneration`은 `false`로 유지한다. 켜면 `Design/`에 C++와 CMake 파일이 다시 생긴다.
 - 화면에 `QtQuick.Studio.*`(Studio Components, 전용 효과)를 쓰지 않는다. 앱에 포함되지 않아 실행에 실패한다. 도형은 `QtQuick.Shapes`, 폰트는 `FontLoader`를 쓴다.

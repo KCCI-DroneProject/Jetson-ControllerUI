@@ -23,18 +23,25 @@ add_design_module(ControllerUI)
 add_design_module(ControllerUIContent)
 
 # --- Application --------------------------------------------------------------
+# src/와 qml/의 파일을 통째로 수집한다. 새 파일은 다음 빌드에 자동으로 포함된다.
+file(GLOB_RECURSE app_sources CONFIGURE_DEPENDS src/*.h src/*.cpp)
+file(GLOB_RECURSE app_qml CONFIGURE_DEPENDS RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} qml/*.qml qml/*.js)
+# 폴더가 나뉘어 있어도 QML 모듈 안에서는 한곳에 있는 것처럼 둔다.
+foreach(file IN LISTS app_qml)
+    get_filename_component(name ${file} NAME)
+    set_source_files_properties(${file} PROPERTIES QT_RESOURCE_ALIAS ${name})
+endforeach()
+
 # "ControllerUI" is the design's QML module, so the executable target has a suffix.
-qt_add_executable(ControllerUIApp
-    src/main.cpp
-)
+qt_add_executable(ControllerUIApp ${app_sources})
 set_target_properties(ControllerUIApp PROPERTIES OUTPUT_NAME "ControllerUI")
+target_include_directories(ControllerUIApp PRIVATE src)
 
 qt_add_qml_module(ControllerUIApp
     URI KDrone
     VERSION 1.0
     RESOURCE_PREFIX "/qt/qml"
-    QML_FILES
-        qml/Main.qml
+    QML_FILES ${app_qml}
 )
 
 set_source_files_properties(${DESIGN_DIR}/qtquickcontrols2.conf
