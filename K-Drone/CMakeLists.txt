@@ -25,7 +25,6 @@ add_design_module(ControllerUIContent)
 # --- Application --------------------------------------------------------------
 # "ControllerUI" is the design's QML module, so the executable target has a suffix.
 qt_add_executable(ControllerUIApp
-    src/environment.h
     src/main.cpp
 )
 set_target_properties(ControllerUIApp PROPERTIES OUTPUT_NAME "ControllerUI")

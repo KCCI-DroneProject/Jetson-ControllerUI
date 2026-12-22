@@ -1,20 +1,20 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 
-#include "environment.h"
-
 int main(int argc, char* argv[])
 {
-    KDrone::SetQtEnvironment();
-    QGuiApplication app(argc, argv);
-    QCoreApplication::setApplicationName("ControllerUI");
+    QGuiApplication guiApp(argc, argv);
+    QGuiApplication::setApplicationName("ControllerUI");
 
     QQmlApplicationEngine engine;
     QObject::connect(
-        &engine, &QQmlApplicationEngine::objectCreationFailed, &app, [] { QCoreApplication::exit(-1); },
+        &engine, &QQmlApplicationEngine::objectCreationFailed, &guiApp, []()
+        {
+            QCoreApplication::exit(EXIT_FAILURE);
+        },
         Qt::QueuedConnection);
-
     engine.loadFromModule("KDrone", "Main");
 
-    return app.exec();
+    const int exitCode = QGuiApplication::exec();
+    return exitCode;
 }
