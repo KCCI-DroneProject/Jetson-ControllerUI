@@ -34,7 +34,10 @@ endforeach()
 
 # "ControllerUI" is the design's QML module, so the executable target has a suffix.
 qt_add_executable(ControllerUIApp ${app_sources})
-set_target_properties(ControllerUIApp PROPERTIES OUTPUT_NAME "ControllerUI")
+set_target_properties(ControllerUIApp PROPERTIES
+    OUTPUT_NAME "ControllerUI"
+    WIN32_EXECUTABLE $<NOT:$<CONFIG:Debug>>   # Debug에서는 로그를 볼 콘솔을 남긴다
+)
 target_include_directories(ControllerUIApp PRIVATE src)
 
 qt_add_qml_module(ControllerUIApp
