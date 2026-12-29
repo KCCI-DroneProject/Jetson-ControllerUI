@@ -23,8 +23,10 @@ add_design_module(ControllerUI)
 add_design_module(ControllerUIContent)
 
 # --- Application --------------------------------------------------------------
-# src/와 qml/의 파일을 통째로 수집한다. 새 파일은 다음 빌드에 자동으로 포함된다.
-file(GLOB_RECURSE app_sources CONFIGURE_DEPENDS src/*.h src/*.cpp)
+# 이 폴더 아래의 C++와 qml/의 파일을 통째로 수집한다. 새 파일은 다음 빌드에 자동으로 포함된다.
+file(GLOB_RECURSE app_sources CONFIGURE_DEPENDS RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} *.h *.cpp)
+# K-Drone/ 안에 빌드 폴더가 있으면 Qt가 생성한 코드까지 수집되므로 뺀다.
+list(FILTER app_sources EXCLUDE REGEX "^build[^/]*/")
 file(GLOB_RECURSE app_qml CONFIGURE_DEPENDS RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} qml/*.qml qml/*.js)
 # 폴더가 나뉘어 있어도 QML 모듈 안에서는 한곳에 있는 것처럼 둔다.
 foreach(file IN LISTS app_qml)
@@ -38,7 +40,7 @@ set_target_properties(ControllerUIApp PROPERTIES
     OUTPUT_NAME "ControllerUI"
     WIN32_EXECUTABLE $<NOT:$<CONFIG:Debug>>   # Debug에서는 로그를 볼 콘솔을 남긴다
 )
-target_include_directories(ControllerUIApp PRIVATE src)
+target_include_directories(ControllerUIApp PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 
 qt_add_qml_module(ControllerUIApp
     URI KDrone
