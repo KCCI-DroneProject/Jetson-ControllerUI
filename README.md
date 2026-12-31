@@ -6,7 +6,7 @@ UI Using the Qt Quick
 
 - `Design/`: 디자인(QML, 이미지, 폰트). Qt Design Studio에서 `Design/ControllerUI.qmlproject`를 엽니다.
 - `K-Drone/`: 코드. CMake, C++ 로직, 화면과 로직의 연결을 둡니다.
-  - `main.cpp`, `System/` 등: C++
+  - `main.cpp`, `Common/` 등: C++
   - `qml/Main.qml`: 디자인 화면을 띄우고 로직에 연결하는 곳
 
 ## 빌드

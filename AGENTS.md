@@ -8,7 +8,7 @@
 ## 폴더 구조
 | 경로 | 내용 | 수정 |
 | --- | --- | --- |
-| `K-Drone/main.cpp`, `K-Drone/System/` 등 하위 폴더 | C++ 코드 | 자유 |
+| `K-Drone/main.cpp`, `K-Drone/Common/` 등 하위 폴더 | C++ 코드 | 자유 |
 | `K-Drone/qml/` | 디자인 화면과 C++를 잇는 QML | 자유 |
 | `K-Drone/CMakeLists.txt`, `K-Drone/cmake/` | 빌드 정의 | 자유 |
 | `Design/` | Qt Design Studio 프로젝트. QML, 이미지, 폰트만 둔다 | 디자인 요청이 있을 때만 |

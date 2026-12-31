@@ -1,7 +1,7 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 
-#include "System/KDefine.h"
+#include "Common/KDefine.h"
 
 int main(int argc, char* argv[])
 {
